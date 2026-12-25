@@ -8,7 +8,7 @@ cp .env.example .env.local
 npm start
 ```
 
-Open http://localhost:3000. Set VITE_API_URL to the API origin without a trailing path. Leave it unset for same-origin routing. Vite also accepts the previous REACT_APP_BASE_URL setting and embeds this value during the build. Keep secrets out of client configuration.
+Open http://localhost:3000. Set VITE_API_URL to the API origin without a trailing path. With no override, https://instaverse.djturin.dev uses https://instaverse-server-production.up.railway.app. Other origins use same-origin routing. Vite also accepts the previous REACT_APP_BASE_URL setting and embeds this value during the build. Keep secrets out of client configuration.
 
 ## Development
 

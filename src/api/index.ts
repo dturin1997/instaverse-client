@@ -1,11 +1,14 @@
 import type { Page, Credentials, Profile, Draft, StoryData } from "../types";
 import { readSession } from "../session";
 
-const base = (
-  import.meta.env.VITE_API_URL ||
-  import.meta.env.REACT_APP_BASE_URL ||
-  ""
-).replace(/\/$/, "");
+import { apiBase } from "./base";
+
+const base = apiBase(
+  window.location.origin,
+  import.meta.env.VITE_API_URL,
+  import.meta.env.REACT_APP_BASE_URL,
+);
+
 async function request<T>(
   path: string,
   method = "GET",

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/user/:path*", "destination": "https://instaverse-server-production.up.railway.app/user/:path*" },
+    { "source": "/api/stories", "destination": "https://instaverse-server-production.up.railway.app/stories" },
+    { "source": "/api/stories/:path*", "destination": "https://instaverse-server-production.up.railway.app/stories/:path*" },
+    { "source": "/authform", "destination": "/index.html" }
+  ]
+}

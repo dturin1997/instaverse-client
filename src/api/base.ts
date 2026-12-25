@@ -1,8 +1,6 @@
 export function apiBase(origin: string, configured?: string, legacy?: string) {
-  const override = configured?.trim() || legacy?.trim();
-  if (override) return override.replace(/\/+$/, "");
-
-  return origin === "https://instaverse.djturin.dev"
-    ? "https://instaverse-server-production.up.railway.app"
-    : "";
+  // Production uses Vercel rewrites so cookies, preflights and redirects
+  // never depend on cross-origin browser access to Railway.
+  if (origin === "https://instaverse.djturin.dev") return "/api";
+  return (configured?.trim() || legacy?.trim() || "").replace(/\/+$/, "");
 }

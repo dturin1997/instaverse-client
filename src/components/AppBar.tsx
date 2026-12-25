@@ -1,7 +1,7 @@
 import type { Session } from "../types";
 import { Link } from "react-router-dom";
 import { Button } from "antd";
-import { CameraOutlined } from "@ant-design/icons";
+import camera from "../images/camera.svg";
 
 export default function AppBar({
   user,
@@ -14,7 +14,7 @@ export default function AppBar({
     <header>
       <nav>
         <Link className="brand" to="/">
-          <CameraOutlined /> Instaverse
+          <img src={camera} alt="" /> Instaverse
         </Link>
         {user ? (
           <>

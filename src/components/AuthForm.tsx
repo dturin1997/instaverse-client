@@ -1,4 +1,5 @@
 import type { Profile, Credentials } from "../types";
+import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { Form, Input, Button, Alert } from "antd";
 import { authenticate } from "../api";
@@ -8,7 +9,8 @@ export default function AuthForm({
 }: {
   login: (profile: Profile) => void;
 }) {
-  const [register, setRegister] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const register = params.get("mode") === "join";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function submit(values: Credentials) {
@@ -23,6 +25,11 @@ export default function AuthForm({
   return (
     <section className="panel auth">
       <h1>{register ? "Join Instaverse" : "Welcome back"}</h1>
+      <p>
+        {register
+          ? "Make a home for your favorite moments."
+          : "Log in to share what made your day."}
+      </p>
       <Form
         key={String(register)}
         layout="vertical"
@@ -83,7 +90,7 @@ export default function AuthForm({
           disabled={busy}
           onClick={() => {
             setError("");
-            setRegister(!register);
+            setParams(register ? {} : { mode: "join" }, { replace: true });
           }}
         >
           {register ? "Already a member? Log in" : "Create an account"}

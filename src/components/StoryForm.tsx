@@ -65,7 +65,11 @@ export default function StoryForm({
           label="Caption"
           rules={[{ required: true, whitespace: true }]}
         >
-          <Input.TextArea rows={3} maxLength={2200} />
+          <Input.TextArea
+            placeholder="What made you smile today?"
+            rows={3}
+            maxLength={2200}
+          />
         </Form.Item>
         <Form.Item name="tags" label="Tags (optional)">
           <Input maxLength={300} placeholder="Travel Food Friends" />

@@ -1,7 +1,9 @@
 import type { StoryData, Session } from "../types";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Button, Spin, Empty } from "antd";
+import { Alert, Button, Spin } from "antd";
+import { ArrowRightOutlined, HeartFilled } from "@ant-design/icons";
+import camera from "../images/camera.svg";
 import { fetchStories } from "../api";
 import StoryForm from "./StoryForm";
 import StoryList from "./StoryList";
@@ -53,8 +55,8 @@ export default function Home({ user }: { user: Session | null }) {
     document.getElementById("composer")?.scrollIntoView({ block: "start" });
   }
   return (
-    <div className="workspace">
-      <aside id="composer" className="panel">
+    <div className={user ? "workspace" : "guest"}>
+      <aside id="composer" className={user ? "panel" : "welcome"}>
         {user ? (
           <StoryForm
             key={editing?._id || "new"}
@@ -65,16 +67,25 @@ export default function Home({ user }: { user: Session | null }) {
           />
         ) : (
           <>
-            <h2>Share a moment</h2>
-            <p>Join Instaverse to post photos and like stories.</p>
-            <Link className="sign-in" to="/authform">
-              Log in or register
+            <h1>
+              Little moments,
+              <br />
+              <em>big smiles.</em>
+            </h1>
+            <p>
+              Share a photo from your day and discover the little things that
+              made someone else smile.
+            </p>
+            <Link className="sign-in" to="/authform?mode=join">
+              Join Instaverse <ArrowRightOutlined />
             </Link>
           </>
         )}
       </aside>
       <section aria-label="Feed">
-        <h1>Latest stories</h1>
+        <div className="feed-title">
+          <h2>Latest stories</h2>
+        </div>
         {stories.length > 0 && (
           <StoryList
             stories={stories}
@@ -106,7 +117,20 @@ export default function Home({ user }: { user: Session | null }) {
             Load more stories
           </Button>
         ) : (
-          !stories.length && <Empty description="No stories yet" />
+          !stories.length && (
+            <div className="empty">
+              <div className="print">
+                <img src={camera} alt="" />
+                <HeartFilled />
+              </div>
+              <h3>No stories yet</h3>
+              <p>
+                {user
+                  ? "What made you smile today? Share the first photo."
+                  : "Be the first to share a little joy here."}
+              </p>
+            </div>
+          )
         )}
       </section>
     </div>
